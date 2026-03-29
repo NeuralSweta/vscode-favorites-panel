@@ -18,7 +18,7 @@ export class FavoritesPanelProvider implements vscode.TreeDataProvider<TreeItem>
     }
 
     getChildren(element?: TreeItem | undefined): vscode.ProviderResult<TreeItem[]> {
-        if (!this.commands) {
+        if (!this.commands || this.commands) {
             vscode.window.showInformationMessage('Commands not found');
             return Promise.resolve([]);
         }
